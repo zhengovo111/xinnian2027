@@ -357,7 +357,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
         x: r.x, y: r.y,
         vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
         life: 1, decay: 0.010 + Math.random() * 0.012,
-        c: (Math.random() < 0.32) ? c2 : c, size: 1.1 + Math.random() * 1.5
+        c: (Math.random() < 0.32) ? c2 : c, size: 1.5 + Math.random() * 1.8
       });
     }
     flash.push({ x: r.x, y: r.y, life: 1 });
@@ -382,7 +382,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
   function step() {
     // 用 destination-out 擦除旧拖尾，保持画布透明，不遮住背景图
     fctx.globalCompositeOperation = 'destination-out';
-    fctx.fillStyle = 'rgba(0,0,0,0.20)';
+    fctx.fillStyle = 'rgba(0,0,0,0.15)';
     fctx.fillRect(0, 0, W, H);
     fctx.globalCompositeOperation = 'lighter';
 
@@ -390,7 +390,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       var r = rockets[i];
       r.x += r.vx / 60; r.y += r.vy;
       r.vy *= 0.992;
-      fctx.beginPath(); fctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+      fctx.beginPath(); fctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
       fctx.fillStyle = 'rgba(255,236,200,0.95)'; fctx.fill();
       fctx.beginPath(); fctx.arc(r.x, r.y + 4, 1.1, 0, Math.PI * 2);
       fctx.fillStyle = 'rgba(255,150,90,0.55)'; fctx.fill();
@@ -401,10 +401,10 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       var fl = flash[f];
       fl.life -= 0.06;
       if (fl.life <= 0) { flash.splice(f, 1); continue; }
-      var g = fctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, 64);
-      g.addColorStop(0, 'rgba(255,240,200,' + (0.5 * fl.life) + ')');
+      var g = fctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, 90);
+      g.addColorStop(0, 'rgba(255,244,210,' + (0.9 * fl.life) + ')');
       g.addColorStop(1, 'rgba(255,180,120,0)');
-      fctx.fillStyle = g; fctx.beginPath(); fctx.arc(fl.x, fl.y, 64, 0, Math.PI * 2); fctx.fill();
+      fctx.fillStyle = g; fctx.beginPath(); fctx.arc(fl.x, fl.y, 90, 0, Math.PI * 2); fctx.fill();
     }
 
     for (var j = sparks.length - 1; j >= 0; j--) {
@@ -416,8 +416,8 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       var a = Math.max(0, s.life);
       fctx.beginPath(); fctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
       fctx.fillStyle = 'rgba(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ',' + a + ')'; fctx.fill();
-      fctx.beginPath(); fctx.arc(s.x, s.y, s.size * 2.6, 0, Math.PI * 2);
-      fctx.fillStyle = 'rgba(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ',' + (a * 0.16) + ')'; fctx.fill();
+      fctx.beginPath(); fctx.arc(s.x, s.y, s.size * 3.6, 0, Math.PI * 2);
+      fctx.fillStyle = 'rgba(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ',' + (a * 0.30) + ')'; fctx.fill();
     }
 
     for (var k = texts.length - 1; k >= 0; k--) {
@@ -484,22 +484,22 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
   var hint2 = document.getElementById('hint2');
 
   var LUCKS = [
-    ["上上签", "所求皆如愿，所行化坦途。", "宜：出发、重逢、热爱", "忌：回头、内耗"],
-    ["上上签", "旧岁千般皆如意，新年万事定称心。", "宜：团圆、许愿", "忌：熬夜"],
-    ["上上签", "所遇皆良人，所行皆星辰。", "宜：微笑、认识新朋友", "忌：怀疑自己"],
-    ["上上签", "一年好景君须记，最是橙黄橘绿时。", "宜：出门走走", "忌：宅到半夜"],
-    ["上吉签", "心有山海，静而无边。", "宜：看书、静会儿", "忌：急躁"],
-    ["上吉签", "新岁胜旧年，烟火向人间。", "宜：看烟花", "忌：错过眼前人"],
-    ["上吉签", "长风万里，此后尽是坦途。", "宜：立个小目标", "忌：拖延"],
-    ["上吉签", "愿日子清澈，抬头遇见温柔。", "宜：早睡早起", "忌：刷手机到凌晨"],
-    ["上吉签", "平安喜乐，得偿所愿。", "宜：吃好喝好", "忌：生闷气"],
-    ["上吉签", "所念皆星河，所期皆可待。", "宜：想念谁就去见", "忌：只说不做"],
-    ["中吉签", "守得云开见月明，静待花开终有时。", "宜：坚持", "忌：半途而废"],
-    ["上上签", "天高海阔，万事胜意。", "宜：大胆一点", "忌：委屈自己"],
-    ["上吉签", "愿新岁胜旧年，所求皆如愿。", "宜：对未来说声你好", "忌：害怕"],
-    ["中吉签", "山有顶峰，湖有彼岸，长路漫漫，终有回转。", "宜：慢慢来", "忌：和别人比较"],
-    ["上吉签", "岁岁常欢愉，年年皆胜意。", "宜：见你想见的人", "忌：把开心留到明年"],
-    ["上上签", "此后年年，皆有好运。", "宜：许愿、收红包", "忌：空手而归"]
+    ["上上签", "所求皆如愿，所行化坦途。", "宜：出发、重逢、热爱"],
+    ["上上签", "旧岁千般皆如意，新年万事定称心。", "宜：团圆、许愿"],
+    ["上上签", "所遇皆良人，所行皆星辰。", "宜：微笑、认识新朋友"],
+    ["上上签", "一年好景君须记，最是橙黄橘绿时。", "宜：出门走走"],
+    ["上吉签", "心有山海，静而无边。", "宜：看书、静会儿"],
+    ["上吉签", "新岁胜旧年，烟火向人间。", "宜：看烟花"],
+    ["上吉签", "长风万里，此后尽是坦途。", "宜：立个小目标"],
+    ["上吉签", "愿日子清澈，抬头遇见温柔。", "宜：早睡早起"],
+    ["上吉签", "平安喜乐，得偿所愿。", "宜：吃好喝好"],
+    ["上吉签", "所念皆星河，所期皆可待。", "宜：想念谁就去见"],
+    ["中吉签", "守得云开见月明，静待花开终有时。", "宜：坚持"],
+    ["上上签", "天高海阔，万事胜意。", "宜：大胆一点"],
+    ["上吉签", "愿新岁胜旧年，所求皆如愿。", "宜：对未来说声你好"],
+    ["中吉签", "山有顶峰，湖有彼岸，长路漫漫，终有回转。", "宜：慢慢来"],
+    ["上吉签", "岁岁常欢愉，年年皆胜意。", "宜：见你想见的人"],
+    ["上上签", "此后年年，皆有好运。", "宜：许愿、收红包"]
   ];
   var lastIdx = -1;
   var yijiEl = document.getElementById('yiji');
@@ -509,7 +509,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
     lastIdx = i;
     luckEl.textContent = LUCKS[i][0];
     txtEl.textContent = LUCKS[i][1];
-    yijiEl.textContent = LUCKS[i][2] + "  " + LUCKS[i][3];
+    yijiEl.textContent = LUCKS[i][2];
     hint2.textContent = "长按卡片，再抽一支";
   }
 
