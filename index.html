@@ -18,6 +18,7 @@
   .bg img {
     position: absolute; top: 0; left: 0; width: 100%; height: 100%;
     object-fit: cover; display: block;
+    filter: brightness(.72) saturate(1.05);
   }
   .bg {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; overflow: hidden;
@@ -34,7 +35,7 @@
   #fw { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: block; z-index: 1; pointer-events: none; }
   .vignette {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 2; pointer-events: none;
-    background: linear-gradient(180deg, rgba(8,2,4,.34), rgba(8,2,4,.12) 40%, rgba(8,2,4,.40) 100%), radial-gradient(120% 80% at 50% 50%, rgba(0,0,0,0) 48%, rgba(20,2,4,.34) 100%);
+    background: linear-gradient(180deg, rgba(8,2,4,.45), rgba(8,2,4,.18) 42%, rgba(8,2,4,.52) 100%), radial-gradient(120% 80% at 50% 50%, rgba(0,0,0,0) 45%, rgba(20,2,4,.45) 100%);
   }
 
   /* ---------- 灯笼 ---------- */
@@ -73,7 +74,7 @@
   .stage {
     position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 4;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 84px 20px 94px; text-align: center; pointer-events: none;
+    padding: 78px 16px 92px; text-align: center; pointer-events: none;
   }
   .kicker {
     font-size: clamp(11px, 3.1vw, 15px); letter-spacing: .42em; text-indent: .42em;
@@ -207,6 +208,13 @@
   .wishcard .ok { background: linear-gradient(180deg, rgba(255,150,90,.5), rgba(190,60,40,.55)); border: 1px solid rgba(255,214,160,.5); }
   .wishcard .no { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); }
   .wishcard .hint3 { margin-top: 12px; font-size: 12px; color: rgba(255,214,180,.45); letter-spacing:.1em; }
+  .panel {
+    width: min(88vw, 400px); margin-top: 12px; padding: 14px 16px 18px 16px;
+    border-radius: 22px; display: flex; flex-direction: column; align-items: center;
+    background: rgba(24,5,9,.46); border: 1px solid rgba(255,205,145,.26);
+    box-shadow: 0 14px 44px rgba(0,0,0,.4), inset 0 0 44px rgba(255,120,60,.05);
+  }
+  #__bp_owner_gear { display: none !important; }
 </style>
 </head>
 <body>
@@ -223,11 +231,13 @@
   <div class="year" data-text="2027">2027</div>
   <div class="sub">新年快乐</div>
   <div class="rule"></div>
-  <p class="poem"><span>旧岁千般皆如意</span><span>新年万事定称心</span></p>
-  <div class="tags"><span class="tag">平安</span><span class="tag">顺遂</span><span class="tag">胜意</span><span class="tag">长乐</span></div>
-  <div class="wishshow" id="wishshow" style="display:none"></div>
-  <div class="chip" id="count">计算中…</div>
-  <div class="btn" id="drawBtn">长 按 抽 签</div>
+  <div class="panel">
+    <p class="poem"><span>旧岁千般皆如意</span><span>新年万事定称心</span></p>
+    <div class="tags"><span class="tag">平安</span><span class="tag">顺遂</span><span class="tag">胜意</span><span class="tag">长乐</span></div>
+    <div class="wishshow" id="wishshow" style="display:none"></div>
+    <div class="chip" id="count">计算中…</div>
+    <div class="btn" id="drawBtn">长 按 抽 签</div>
+  </div>
 </div>
 <div class="foot">轻触放烟花 · 长按抽签 · <span id="wishBtn">写个心愿</span></div>
 
