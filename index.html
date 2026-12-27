@@ -374,7 +374,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       decay: 0.0062 + Math.random() * 0.0022,
       size: baseSize,
       text: BLESSINGS[(Math.random() * BLESSINGS.length) | 0],
-      color: "rgb(" + (230 + (Math.random() * 25 | 0)) + "," + (200 + (Math.random() * 40 | 0)) + "," + (140 + (Math.random() * 70 | 0)) + ")"
+      color: "rgb(" + 255 + "," + (238 + (Math.random() * 17 | 0)) + "," + (200 + (Math.random() * 55 | 0)) + ")"
     });
     if (texts.length > 5) texts.shift();
   }
@@ -425,7 +425,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       tt.y += tt.vy; tt.vy *= 0.985;
       tt.life -= tt.decay;
       if (tt.life <= 0 || tt.y < -40) { texts.splice(k, 1); continue; }
-      var ta = Math.min(1, tt.life * 2.2);
+      var ta = Math.min(1, tt.life * 2.8);
       var sc = 1 + (1 - tt.life) * 0.16;
       fctx.save();
       fctx.globalCompositeOperation = 'source-over';
@@ -433,7 +433,11 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       fctx.font = '700 ' + Math.round(tt.size * sc) + 'px "Noto Serif CJK SC","Songti SC","PingFang SC",serif';
       fctx.textAlign = 'center';
       fctx.textBaseline = 'middle';
+      fctx.shadowColor = 'rgba(255,206,130,0.95)';
+      fctx.shadowBlur = 12;
       fctx.fillStyle = tt.color;
+      fctx.fillText(tt.text, tt.x, tt.y);
+      fctx.shadowBlur = 0;
       fctx.fillText(tt.text, tt.x, tt.y);
       fctx.restore();
     }
