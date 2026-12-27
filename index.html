@@ -196,7 +196,18 @@
   @media (prefers-reduced-motion: reduce) {
     .year, .year::after, .lantern, .foot, .kicker, .sub, .rule, .poem, .tags, .chip, .btn { animation: none !important; }
   }
-  </style>
+    .poem { transition: opacity .5s ease; }
+  .poem.switching { opacity: 0; }
+  .yiji { margin-top: 10px; font-size: clamp(12px, 3.3vw, 15px); line-height: 1.9; color: rgba(255,226,180,.86); letter-spacing: .04em; }
+  .wishshow { margin-top: 10px; font-size: clamp(12px, 3.3vw, 15px); color: #ffe7c1; opacity: .95; }
+  .foot span { pointer-events: auto; color: #ffd9a0; border-bottom: 1px dotted rgba(255,200,140,.6); cursor: pointer; }
+  .wishcard input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,190,130,.45); background: rgba(20,8,12,.8); color: #ffe9c9; font-size: 16px; outline: none; }
+  .wishcard .row { display: flex; gap: 10px; margin-top: 14px; }
+  .wishcard .row > div { flex: 1; padding: 10px; border-radius: 10px; text-align: center; font-size: 14px; letter-spacing: .1em; }
+  .wishcard .ok { background: linear-gradient(180deg, rgba(255,150,90,.5), rgba(190,60,40,.55)); border: 1px solid rgba(255,214,160,.5); }
+  .wishcard .no { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.18); }
+  .wishcard .hint3 { margin-top: 12px; font-size: 12px; color: rgba(255,214,180,.45); letter-spacing:.1em; }
+</style>
 </head>
 <body>
 <div class="bg"><img id="bgimg" src="" alt=""></div>
@@ -214,17 +225,29 @@
   <div class="rule"></div>
   <p class="poem"><span>旧岁千般皆如意</span><span>新年万事定称心</span></p>
   <div class="tags"><span class="tag">平安</span><span class="tag">顺遂</span><span class="tag">胜意</span><span class="tag">长乐</span></div>
+  <div class="wishshow" id="wishshow" style="display:none"></div>
   <div class="chip" id="count">计算中…</div>
   <div class="btn" id="drawBtn">长 按 抽 签</div>
 </div>
-<div class="foot">轻触屏幕放烟花 · 长按按钮抽新年签</div>
+<div class="foot">轻触放烟花 · 长按抽签 · <span id="wishBtn">写个心愿</span></div>
 
 <div class="mask" id="mask">
   <div class="card">
     <div class="lbl">新 年 签</div>
     <div class="luck" id="luck">上上签</div>
     <div class="txt" id="txt">所求皆如愿，所行化坦途。</div>
+    <div class="yiji" id="yiji"></div>
     <div class="hint2" id="hint2">长按卡片，再抽一支</div>
+  </div>
+</div>
+
+<div class="mask" id="mask2">
+  <div class="card wishcard">
+    <div class="lbl">2027 心 愿</div>
+    <div class="luck">写 在 这 里</div>
+    <input id="wishInput" type="text" maxlength="40" placeholder="愿 2027 的 你……">
+    <div class="row"><div class="ok" id="wishOk">保存</div><div class="no" id="wishNo">取消</div></div>
+    <div class="hint3">心愿只保存在这台设备上</div>
   </div>
 </div>
 
@@ -451,31 +474,37 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
   var hint2 = document.getElementById('hint2');
 
   var LUCKS = [
-    ["上上签", "所求皆如愿，所行化坦途。"],
-    ["上上签", "旧岁千般皆如意，新年万事定称心。"],
-    ["上上签", "所遇皆良人，所行皆星辰。"],
-    ["上吉签", "心有山海，静而无边。"],
-    ["上吉签", "新岁胜旧年，烟火向人间。"],
-    ["上吉签", "愿日子清澈，抬头遇见温柔。"],
-    ["上吉签", "长风万里，此后尽是坦途。"],
-    ["中吉签", "守得云开见月明，静待花开终有时。"],
-    ["中吉签", "所念皆星河，所期皆可待。"],
-    ["上上签", "一年好景君须记，最是橙黄橘绿时。"],
-    ["上吉签", "平安喜乐，得偿所愿。"],
-    ["上上签", "天高海阔，万事胜意。"]
+    ["上上签", "所求皆如愿，所行化坦途。", "宜：出发、重逢、热爱", "忌：回头、内耗"],
+    ["上上签", "旧岁千般皆如意，新年万事定称心。", "宜：团圆、许愿", "忌：熬夜"],
+    ["上上签", "所遇皆良人，所行皆星辰。", "宜：微笑、认识新朋友", "忌：怀疑自己"],
+    ["上上签", "一年好景君须记，最是橙黄橘绿时。", "宜：出门走走", "忌：宅到半夜"],
+    ["上吉签", "心有山海，静而无边。", "宜：看书、静会儿", "忌：急躁"],
+    ["上吉签", "新岁胜旧年，烟火向人间。", "宜：看烟花", "忌：错过眼前人"],
+    ["上吉签", "长风万里，此后尽是坦途。", "宜：立个小目标", "忌：拖延"],
+    ["上吉签", "愿日子清澈，抬头遇见温柔。", "宜：早睡早起", "忌：刷手机到凌晨"],
+    ["上吉签", "平安喜乐，得偿所愿。", "宜：吃好喝好", "忌：生闷气"],
+    ["上吉签", "所念皆星河，所期皆可待。", "宜：想念谁就去见", "忌：只说不做"],
+    ["中吉签", "守得云开见月明，静待花开终有时。", "宜：坚持", "忌：半途而废"],
+    ["上上签", "天高海阔，万事胜意。", "宜：大胆一点", "忌：委屈自己"],
+    ["上吉签", "愿新岁胜旧年，所求皆如愿。", "宜：对未来说声你好", "忌：害怕"],
+    ["中吉签", "山有顶峰，湖有彼岸，长路漫漫，终有回转。", "宜：慢慢来", "忌：和别人比较"],
+    ["上吉签", "岁岁常欢愉，年年皆胜意。", "宜：见你想见的人", "忌：把开心留到明年"],
+    ["上上签", "此后年年，皆有好运。", "宜：许愿、收红包", "忌：空手而归"]
   ];
   var lastIdx = -1;
+  var yijiEl = document.getElementById('yiji');
   function drawLuck() {
     var i = (Math.random() * LUCKS.length) | 0;
     if (i === lastIdx) i = (i + 1) % LUCKS.length;
     lastIdx = i;
     luckEl.textContent = LUCKS[i][0];
     txtEl.textContent = LUCKS[i][1];
+    yijiEl.textContent = LUCKS[i][2] + "  " + LUCKS[i][3];
     hint2.textContent = "长按卡片，再抽一支";
   }
 
   function onTap(e) {
-    if (mask.classList.contains('show')) return;
+    if (document.querySelector('.mask.show')) return;
     var x = e.touches ? e.touches[0].clientX : e.clientX;
     launch(x);
     launch(x + (Math.random() - 0.5) * 90);
@@ -549,6 +578,64 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
   mask.addEventListener('touchstart', function (e) {
     if (e.target === mask) closeMask();
   }, { passive: true });
+
+  /* ---------------- 对联轮播 ---------------- */
+  var COUPLETS = [
+    ["旧岁千般皆如意", "新年万事定称心"],
+    ["愿新岁胜旧年", "所求皆如愿"],
+    ["岁岁常欢愉", "年年皆胜意"],
+    ["一元复始", "万象更新"],
+    ["长路浩浩荡荡", "万事尽可期待"],
+    ["山高水长", "皆有好运"],
+    ["朝暮与年岁并往", "愿与你行至天光"],
+    ["平安喜乐", "得偿所愿"]
+  ];
+  var poemEl = document.querySelector('.poem');
+  var ci = 0;
+  setInterval(function () {
+    if (poemEl.classList.contains('switching')) return;
+    ci = (ci + 1) % COUPLETS.length;
+    poemEl.classList.add('switching');
+    setTimeout(function () {
+      poemEl.children[0].textContent = COUPLETS[ci][0];
+      poemEl.children[1].textContent = COUPLETS[ci][1];
+      poemEl.classList.remove('switching');
+    }, 520);
+  }, 6500);
+
+  /* ---------------- 心愿 ---------------- */
+  var wishMask = document.getElementById('mask2');
+  var wishInput = document.getElementById('wishInput');
+  var wishShow = document.getElementById('wishshow');
+  function loadWish() {
+    var w = '';
+    try { w = localStorage.getItem('wish2027') || ''; } catch (e) {}
+    if (w) {
+      wishShow.style.display = 'block';
+      wishShow.textContent = '我的心愿：' + w;
+    } else {
+      wishShow.style.display = 'none';
+    }
+  }
+  loadWish();
+  document.getElementById('wishBtn').addEventListener('click', function (e) {
+    e.stopPropagation();
+    try { wishInput.value = localStorage.getItem('wish2027') || ''; } catch (err) {}
+    wishMask.classList.add('show');
+    setTimeout(function () { wishInput.focus(); }, 100);
+  });
+  document.getElementById('wishOk').addEventListener('click', function () {
+    var v = wishInput.value.trim().slice(0, 40);
+    try { if (v) localStorage.setItem('wish2027', v); else localStorage.removeItem('wish2027'); } catch (err) {}
+    wishMask.classList.remove('show');
+    loadWish();
+  });
+  document.getElementById('wishNo').addEventListener('click', function () {
+    wishMask.classList.remove('show');
+  });
+  wishMask.addEventListener('click', function (e) {
+    if (e.target === wishMask) wishMask.classList.remove('show');
+  });
 
   /* ---------------- 倒计时 ---------------- */
   var chip = document.getElementById('count');
