@@ -357,7 +357,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
         x: r.x, y: r.y,
         vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
         life: 1, decay: 0.010 + Math.random() * 0.012,
-        c: (Math.random() < 0.32) ? c2 : c, size: 1.5 + Math.random() * 1.8
+        c: (Math.random() < 0.32) ? c2 : c, size: 1.1 + Math.random() * 1.5
       });
     }
     flash.push({ x: r.x, y: r.y, life: 1 });
@@ -382,7 +382,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
   function step() {
     // 用 destination-out 擦除旧拖尾，保持画布透明，不遮住背景图
     fctx.globalCompositeOperation = 'destination-out';
-    fctx.fillStyle = 'rgba(0,0,0,0.15)';
+    fctx.fillStyle = 'rgba(0,0,0,0.20)';
     fctx.fillRect(0, 0, W, H);
     fctx.globalCompositeOperation = 'lighter';
 
@@ -390,7 +390,7 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       var r = rockets[i];
       r.x += r.vx / 60; r.y += r.vy;
       r.vy *= 0.992;
-      fctx.beginPath(); fctx.arc(r.x, r.y, 2.8, 0, Math.PI * 2);
+      fctx.beginPath(); fctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
       fctx.fillStyle = 'rgba(255,236,200,0.95)'; fctx.fill();
       fctx.beginPath(); fctx.arc(r.x, r.y + 4, 1.1, 0, Math.PI * 2);
       fctx.fillStyle = 'rgba(255,150,90,0.55)'; fctx.fill();
@@ -401,10 +401,10 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       var fl = flash[f];
       fl.life -= 0.06;
       if (fl.life <= 0) { flash.splice(f, 1); continue; }
-      var g = fctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, 90);
-      g.addColorStop(0, 'rgba(255,244,210,' + (0.9 * fl.life) + ')');
+      var g = fctx.createRadialGradient(fl.x, fl.y, 0, fl.x, fl.y, 64);
+      g.addColorStop(0, 'rgba(255,240,200,' + (0.5 * fl.life) + ')');
       g.addColorStop(1, 'rgba(255,180,120,0)');
-      fctx.fillStyle = g; fctx.beginPath(); fctx.arc(fl.x, fl.y, 90, 0, Math.PI * 2); fctx.fill();
+      fctx.fillStyle = g; fctx.beginPath(); fctx.arc(fl.x, fl.y, 64, 0, Math.PI * 2); fctx.fill();
     }
 
     for (var j = sparks.length - 1; j >= 0; j--) {
@@ -416,8 +416,8 @@ var _bi=document.getElementById('bgimg');if(_bi){_bi.src=window.BG_POOL[Math.flo
       var a = Math.max(0, s.life);
       fctx.beginPath(); fctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
       fctx.fillStyle = 'rgba(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ',' + a + ')'; fctx.fill();
-      fctx.beginPath(); fctx.arc(s.x, s.y, s.size * 3.6, 0, Math.PI * 2);
-      fctx.fillStyle = 'rgba(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ',' + (a * 0.30) + ')'; fctx.fill();
+      fctx.beginPath(); fctx.arc(s.x, s.y, s.size * 2.6, 0, Math.PI * 2);
+      fctx.fillStyle = 'rgba(' + s.c[0] + ',' + s.c[1] + ',' + s.c[2] + ',' + (a * 0.16) + ')'; fctx.fill();
     }
 
     for (var k = texts.length - 1; k >= 0; k--) {
